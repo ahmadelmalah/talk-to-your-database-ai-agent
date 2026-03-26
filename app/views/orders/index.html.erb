@@ -1,0 +1,40 @@
+<h1 class="mb-4">Orders</h1>
+
+<%= render "chat_sidebar" %>
+
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Unit Price</th>
+      <th>Status</th>
+      <th>Ordered At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr>
+        <td><%= order.id %></td>
+        <td><%= order.customer_name %></td>
+        <td><%= order.product %></td>
+        <td><%= order.quantity %></td>
+        <td><%= number_to_currency(order.unit_price) %></td>
+        <td>
+          <% badge_class = case order.status
+             when "delivered" then "bg-success"
+             when "shipped" then "bg-primary"
+             when "confirmed" then "bg-info text-dark"
+             when "pending" then "bg-warning text-dark"
+             when "cancelled" then "bg-danger"
+             else "bg-secondary"
+             end %>
+          <span class="badge <%= badge_class %>"><%= order.status %></span>
+        </td>
+        <td><%= order.ordered_at&.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

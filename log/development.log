@@ -1,0 +1,438 @@
+Started GET "/" for 172.19.0.1 at 2026-03-25 17:40:07 +0000
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by HelloController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.2ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 4.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-25 17:40:18 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[35m (7.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='App'*/[0m
+  [1m[35m (7.4ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6457474541140413210) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-25 17:48:07.975321', '2026-03-25 17:48:07.975327') RETURNING "key" /*application='App'*/[0m
+Migrating to CreateOrders (20260325174731)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[35m (12.5ms)[0m  [1m[35mCREATE TABLE "orders" ("id" bigserial primary key, "customer_name" character varying, "product" character varying, "quantity" integer, "unit_price" decimal, "status" character varying, "ordered_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260325174731') RETURNING "version" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[34mSELECT pg_advisory_unlock(6457474541140413210) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+Started GET "/" for 172.19.0.1 at 2026-03-25 17:48:22 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by HelloController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.1ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 4.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35m (91.4ms)[0m  [1m[35mCREATE DATABASE "app" ENCODING = 'unicode' /*application='App'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='App'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "orders" CASCADE /*application='App'*/[0m
+  [1m[35m (20.9ms)[0m  [1m[35mCREATE TABLE "orders" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "customer_name" character varying, "ordered_at" timestamp(6), "product" character varying, "quantity" integer, "status" character varying, "unit_price" decimal, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260325174731) /*application='App'*/[0m
+  [1m[35m (21.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.4ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-25 17:50:53.074649', '2026-03-25 17:50:53.074653') RETURNING "key" /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '6535511417b3e2975ccb9950129dc578ec7879c0', '2026-03-25 17:50:53.080996', '2026-03-25 17:50:53.081000') RETURNING "key" /*application='App'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35m (21.7ms)[0m  [1m[35mCREATE DATABASE "app" ENCODING = 'unicode' /*application='App'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(6939591962871035475) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35m (85.5ms)[0m  [1m[35mCREATE DATABASE "ror-poc" ENCODING = 'unicode' /*application='App'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='App'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "orders" CASCADE /*application='App'*/[0m
+  [1m[35m (22.9ms)[0m  [1m[35mCREATE TABLE "orders" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "customer_name" character varying, "ordered_at" timestamp(6), "product" character varying, "quantity" integer, "status" character varying, "unit_price" decimal, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260325174731) /*application='App'*/[0m
+  [1m[35m (10.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-25 17:53:36.884148', '2026-03-25 17:53:36.884151') RETURNING "key" /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '6535511417b3e2975ccb9950129dc578ec7879c0', '2026-03-25 17:53:36.888482', '2026-03-25 17:53:36.888485') RETURNING "key" /*application='App'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5938058053148616465) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(5938058053148616465) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5938058053148616465) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(5938058053148616465) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.3ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.447211', 'Ivy Chen', '2026-03-14 17:55:53.439834', 'Headphones', 3, 'confirmed', 149.99, '2026-03-25 17:55:53.447211') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.8ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.456354', 'Carol White', '2026-02-27 17:55:53.456095', 'Laptop', 8, 'pending', 999.99, '2026-03-25 17:55:53.456354') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.9ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.459910', 'Alice Johnson', '2026-03-16 17:55:53.459693', 'Webcam', 4, 'delivered', 69.99, '2026-03-25 17:55:53.459910') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.3ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.463455', 'Eva Martinez', '2026-03-19 17:55:53.463242', 'Laptop', 8, 'pending', 999.99, '2026-03-25 17:55:53.463455') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (6.3ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.467647', 'Ivy Chen', '2026-02-25 17:55:53.467424', 'Chair', 3, 'confirmed', 299.99, '2026-03-25 17:55:53.467647') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.8ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.476668', 'Eva Martinez', '2026-03-01 17:55:53.476433', 'Chair', 3, 'delivered', 299.99, '2026-03-25 17:55:53.476668') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.479645', 'Ivy Chen', '2026-03-03 17:55:53.479436', 'Laptop', 1, 'shipped', 999.99, '2026-03-25 17:55:53.479645') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.482630', 'David Brown', '2026-03-12 17:55:53.482442', 'Headphones', 4, 'cancelled', 149.99, '2026-03-25 17:55:53.482630') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.5ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.485625', 'Carol White', '2026-02-24 17:55:53.485478', 'Chair', 6, 'delivered', 299.99, '2026-03-25 17:55:53.485625') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.5ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.487982', 'Carol White', '2026-02-26 17:55:53.487869', 'Monitor', 1, 'cancelled', 349.99, '2026-03-25 17:55:53.487982') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (4.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.490410', 'Jack Davis', '2026-03-18 17:55:53.490274', 'Keyboard', 3, 'shipped', 79.99, '2026-03-25 17:55:53.490410') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.497563', 'Alice Johnson', '2026-03-22 17:55:53.497196', 'Mouse', 6, 'pending', 29.99, '2026-03-25 17:55:53.497563') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.6ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.500524', 'Bob Smith', '2026-03-05 17:55:53.500334', 'Keyboard', 2, 'shipped', 79.99, '2026-03-25 17:55:53.500524') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.6ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.503367', 'Grace Kim', '2026-02-26 17:55:53.503224', 'USB Hub', 9, 'pending', 39.99, '2026-03-25 17:55:53.503367') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.9ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.507345', 'Ivy Chen', '2026-03-05 17:55:53.506913', 'Desk Lamp', 9, 'cancelled', 44.99, '2026-03-25 17:55:53.507345') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.512642', 'Alice Johnson', '2026-03-03 17:55:53.512353', 'Mouse', 9, 'confirmed', 29.99, '2026-03-25 17:55:53.512642') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.1ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.522466', 'Henry Wilson', '2026-03-10 17:55:53.522187', 'Chair', 3, 'confirmed', 299.99, '2026-03-25 17:55:53.522466') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (3.4ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.530193', 'Eva Martinez', '2026-03-17 17:55:53.529500', 'Monitor', 4, 'cancelled', 349.99, '2026-03-25 17:55:53.530193') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.2ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.540067', 'Carol White', '2026-03-06 17:55:53.539547', 'Laptop', 7, 'cancelled', 999.99, '2026-03-25 17:55:53.540067') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.9ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.547930', 'Carol White', '2026-03-03 17:55:53.547531', 'Mouse', 4, 'cancelled', 29.99, '2026-03-25 17:55:53.547930') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.8ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.556802', 'Eva Martinez', '2026-03-24 17:55:53.556293', 'Webcam', 4, 'cancelled', 69.99, '2026-03-25 17:55:53.556802') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.7ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.565628', 'Eva Martinez', '2026-03-10 17:55:53.565195', 'Headphones', 9, 'cancelled', 149.99, '2026-03-25 17:55:53.565628') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (3.6ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.9ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.579495', 'Bob Smith', '2026-03-08 17:55:53.578998', 'Mousepad', 10, 'pending', 14.99, '2026-03-25 17:55:53.579495') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (2.1ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.587174', 'Bob Smith', '2026-03-02 17:55:53.586722', 'Monitor', 9, 'delivered', 349.99, '2026-03-25 17:55:53.587174') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.6ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.592602', 'Jack Davis', '2026-03-03 17:55:53.592377', 'Monitor', 8, 'cancelled', 349.99, '2026-03-25 17:55:53.592602') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.8ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.597154', 'David Brown', '2026-03-05 17:55:53.596883', 'Laptop', 1, 'confirmed', 999.99, '2026-03-25 17:55:53.597154') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.8ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.602518', 'Carol White', '2026-03-18 17:55:53.602113', 'Monitor', 10, 'shipped', 349.99, '2026-03-25 17:55:53.602518') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.6ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.608644', 'Alice Johnson', '2026-03-17 17:55:53.608267', 'Laptop', 3, 'cancelled', 999.99, '2026-03-25 17:55:53.608644') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (1.1ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.614947', 'Ivy Chen', '2026-03-10 17:55:53.614684', 'Monitor', 9, 'confirmed', 349.99, '2026-03-25 17:55:53.614947') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mOrder Create (0.9ms)[0m  [1m[32mINSERT INTO "orders" ("created_at", "customer_name", "ordered_at", "product", "quantity", "status", "unit_price", "updated_at") VALUES ('2026-03-25 17:55:53.618838', 'David Brown', '2026-03-22 17:55:53.618573', 'Webcam', 2, 'confirmed', 69.99, '2026-03-25 17:55:53.618838') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mOrder Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "orders" /*application='App'*/[0m
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 17:57:39 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by OrdersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  [1m[36mOrder Load (0.5ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:17
+  Rendered orders/index.html.erb within layouts/application (Duration: 10.1ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.2ms | GC: 0.6ms)
+Completed 200 OK in 52ms (Views: 18.4ms | ActiveRecord: 5.6ms (1 query, 0 cached) | GC: 5.6ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-25 17:57:52 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.8ms | GC: 0.3ms)
+Completed 200 OK in 4ms (Views: 3.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-25 17:57:54 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 17:57:57 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  [1m[36mOrder Load (0.7ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:17
+  Rendered orders/index.html.erb within layouts/application (Duration: 5.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 6.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:01:32 +0000
+Processing by OrdersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  [1m[36mOrder Load (0.3ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:17
+  Rendered orders/index.html.erb within layouts/application (Duration: 11.6ms | GC: 5.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.7ms | GC: 6.0ms)
+Completed 200 OK in 16ms (Views: 12.4ms | ActiveRecord: 2.0ms (1 query, 0 cached) | GC: 6.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:01:49 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  [1m[36mOrder Load (0.6ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:17
+  Rendered orders/index.html.erb within layouts/application (Duration: 9.8ms | GC: 0.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.1ms | GC: 0.3ms)
+Completed 200 OK in 13ms (Views: 11.1ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-25 18:01:55 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.0ms | GC: 0.4ms)
+Completed 200 OK in 4ms (Views: 2.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:01:57 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  [1m[36mOrder Load (0.9ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:17
+  Rendered orders/index.html.erb within layouts/application (Duration: 13.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.2ms | GC: 0.0ms)
+Completed 200 OK in 17ms (Views: 15.4ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:12:48 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by OrdersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  Rendered orders/_chat_sidebar.html.erb (Duration: 0.8ms | GC: 0.6ms)
+  [1m[36mOrder Load (0.5ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:19
+  Rendered orders/index.html.erb within layouts/application (Duration: 23.5ms | GC: 12.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 26.1ms | GC: 13.5ms)
+Completed 200 OK in 70ms (Views: 29.4ms | ActiveRecord: 5.1ms (1 query, 0 cached) | GC: 23.1ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-25 18:13:41 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.0ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:13:42 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  Rendered orders/_chat_sidebar.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mOrder Load (0.4ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:19
+  Rendered orders/index.html.erb within layouts/application (Duration: 6.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.0ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 7.9ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-25 18:13:56 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"What was the last order?", "chat"=>{"question"=>"What was the last order?"}}
+Completed 422 Unprocessable Content in 516ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 10.6ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 18:16:03 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  Rendered orders/_chat_sidebar.html.erb (Duration: 1.3ms | GC: 1.0ms)
+  [1m[36mOrder Load (0.9ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:19
+  Rendered orders/index.html.erb within layouts/application (Duration: 37.3ms | GC: 22.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 40.3ms | GC: 23.1ms)
+Completed 200 OK in 105ms (Views: 49.3ms | ActiveRecord: 9.2ms (1 query, 0 cached) | GC: 40.2ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-25 18:16:18 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"What's the latest order?", "chat"=>{"question"=>"What's the latest order?"}}
+  [1m[35mSQL (1.2ms)[0m  [1m[34mSELECT * FROM orders ORDER BY ordered_at DESC LIMIT 1; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 2123ms (Views: 0.3ms | ActiveRecord: 1.2ms (1 query, 0 cached) | GC: 0.2ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-25 18:17:04 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"What's the most expensive order we have?", "chat"=>{"question"=>"What's the most expensive order we have?"}}
+  [1m[35mSQL (2.0ms)[0m  [1m[34mSELECT * FROM orders ORDER BY (quantity * unit_price) DESC LIMIT 1; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 1716ms (Views: 0.2ms | ActiveRecord: 2.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-25 19:12:02 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  Rendered orders/_chat_sidebar.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  [1m[36mOrder Load (33.4ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:19
+  Rendered orders/index.html.erb within layouts/application (Duration: 48.0ms | GC: 8.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 49.0ms | GC: 8.5ms)
+Completed 200 OK in 50ms (Views: 9.0ms | ActiveRecord: 40.4ms (1 query, 0 cached) | GC: 8.5ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-26 16:39:18 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"What is the latest order?", "chat"=>{"question"=>"What is the latest order?"}}
+  [1m[35mSQL (38.5ms)[0m  [1m[34mSELECT * FROM orders ORDER BY ordered_at DESC LIMIT 1; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 2086ms (Views: 0.7ms | ActiveRecord: 43.0ms (1 query, 0 cached) | GC: 15.9ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-26 16:39:25 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"How many orders are pending?", "chat"=>{"question"=>"How many orders are pending?"}}
+  [1m[35mSQL (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM orders WHERE status = 'pending'; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 2322ms (Views: 0.1ms | ActiveRecord: 1.3ms (1 query, 0 cached) | GC: 0.3ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-26 16:39:28 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"Which customer has the most orders?", "chat"=>{"question"=>"Which customer has the most orders?"}}
+  [1m[35mSQL (0.7ms)[0m  [1m[34mSELECT customer_name, COUNT(*) AS order_count 
+FROM orders 
+GROUP BY customer_name 
+ORDER BY order_count DESC 
+LIMIT 20; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 2304ms (Views: 0.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 172.19.0.1 at 2026-03-26 16:42:21 +0000
+Processing by HelloController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hello/index.html.erb within layouts/application
+  Rendered hello/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.7ms | GC: 6.3ms)
+Completed 200 OK in 21ms (Views: 14.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 8.5ms)
+
+
+Started GET "/orders" for 172.19.0.1 at 2026-03-26 16:42:23 +0000
+Processing by OrdersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering orders/index.html.erb within layouts/application
+  Rendered orders/_chat_sidebar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  [1m[36mOrder Load (0.3ms)[0m  [1m[34mSELECT "orders".* FROM "orders" ORDER BY "orders"."ordered_at" DESC /*action='index',application='App',controller='orders'*/[0m
+  ↳ app/views/orders/index.html.erb:19
+  Rendered orders/index.html.erb within layouts/application (Duration: 16.0ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.8ms | GC: 0.6ms)
+Completed 200 OK in 52ms (Views: 16.0ms | ActiveRecord: 3.2ms (1 query, 0 cached) | GC: 19.3ms)
+
+
+Started POST "/chat" for 172.19.0.1 at 2026-03-26 16:42:31 +0000
+Processing by ChatController#create as */*
+  Parameters: {"question"=>"how many orders do we have?", "chat"=>{"question"=>"how many orders do we have?"}}
+  [1m[35mSQL (1.7ms)[0m  [1m[34mSELECT COUNT(*) FROM orders; /*action='create',application='App',controller='chat'*/[0m
+  ↳ app/controllers/chat_controller.rb:10:in `create'
+Completed 200 OK in 1506ms (Views: 0.2ms | ActiveRecord: 1.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+

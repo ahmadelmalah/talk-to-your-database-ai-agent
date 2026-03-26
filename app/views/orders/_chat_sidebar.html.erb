@@ -1,0 +1,115 @@
+<button class="btn btn-dark position-fixed bottom-0 end-0 m-4 rounded-circle shadow"
+        style="width: 56px; height: 56px; z-index: 1050;"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#chatSidebar">
+  &#128172;
+</button>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="chatSidebar" style="width: 420px;">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Ask about Orders</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column p-0">
+    <div id="chatMessages" class="flex-grow-1 overflow-auto p-3" style="font-size: 0.9rem;">
+      <div class="text-muted text-center mt-4">
+        <p>Ask a question about your orders.</p>
+        <p class="small">e.g. "What's the latest order?" or "How many orders are pending?"</p>
+      </div>
+    </div>
+
+    <form id="chatForm" class="border-top p-3">
+      <div class="input-group">
+        <input type="text" id="chatInput" class="form-control" placeholder="Ask a question..." autocomplete="off">
+        <button type="submit" class="btn btn-primary">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("chatMessages");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+
+    appendMessage("user", question);
+    input.value = "";
+    const loadingEl = appendMessage("bot", "Thinking...");
+
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question })
+      });
+      const data = await res.json();
+      loadingEl.remove();
+
+      if (data.error) {
+        appendMessage("bot", "Error: " + data.error);
+      } else {
+        appendResult(data);
+      }
+    } catch (err) {
+      loadingEl.remove();
+      appendMessage("bot", "Error: " + err.message);
+    }
+  });
+
+  function appendMessage(role, text) {
+    const div = document.createElement("div");
+    div.className = "mb-3 " + (role === "user" ? "text-end" : "");
+    const bubble = document.createElement("div");
+    bubble.className = "d-inline-block px-3 py-2 rounded " +
+      (role === "user" ? "bg-primary text-white" : "bg-light border");
+    bubble.style.maxWidth = "90%";
+    bubble.textContent = text;
+    div.appendChild(bubble);
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  function appendResult(data) {
+    const div = document.createElement("div");
+    div.className = "mb-3";
+
+    let html = '<div class="bg-light border rounded p-2" style="max-width:90%">';
+    html += '<div class="mb-2"><strong>SQL:</strong></div>';
+    html += '<pre class="bg-dark text-light p-2 rounded small" style="white-space:pre-wrap;word-break:break-all;">' +
+            escapeHtml(data.sql) + '</pre>';
+
+    if (data.rows.length === 0) {
+      html += '<p class="text-muted mb-0">No results found.</p>';
+    } else {
+      html += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.8rem;">';
+      html += '<thead><tr>';
+      data.columns.forEach(function(col) { html += '<th>' + escapeHtml(col) + '</th>'; });
+      html += '</tr></thead><tbody>';
+      data.rows.forEach(function(row) {
+        html += '<tr>';
+        row.forEach(function(val) { html += '<td>' + escapeHtml(String(val ?? "")) + '</td>'; });
+        html += '</tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+
+    html += '</div>';
+    div.innerHTML = html;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+});
+</script>
