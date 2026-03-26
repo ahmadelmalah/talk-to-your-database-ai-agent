@@ -1,4 +1,4 @@
-<button class="btn btn-dark position-fixed bottom-0 end-0 m-4 rounded-circle shadow"
+<button id="chatToggle" class="btn btn-dark position-fixed bottom-0 end-0 m-4 rounded-circle shadow"
         style="width: 56px; height: 56px; z-index: 1050;"
         type="button" data-bs-toggle="offcanvas" data-bs-target="#chatSidebar">
   &#128172;
@@ -6,7 +6,7 @@
 
 <div class="offcanvas offcanvas-end" tabindex="-1" id="chatSidebar" style="width: 420px;">
   <div class="offcanvas-header border-bottom">
-    <h5 class="offcanvas-title">Ask about Orders</h5>
+    <h5 class="offcanvas-title">Ask about your data</h5>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
   </div>
 
@@ -21,7 +21,7 @@
     <form id="chatForm" class="border-top p-3">
       <div class="input-group">
         <input type="text" id="chatInput" class="form-control" placeholder="Ask a question..." autocomplete="off">
-        <button type="submit" class="btn btn-primary">Send</button>
+        <button type="submit" class="btn btn-primary d-flex align-items-center">&#10148;</button>
       </div>
     </form>
   </div>
@@ -32,6 +32,11 @@ document.addEventListener("DOMContentLoaded", function() {
   const form = document.getElementById("chatForm");
   const input = document.getElementById("chatInput");
   const messages = document.getElementById("chatMessages");
+  const toggle = document.getElementById("chatToggle");
+  const sidebar = document.getElementById("chatSidebar");
+
+  sidebar.addEventListener("show.bs.offcanvas", function() { toggle.style.display = "none"; });
+  sidebar.addEventListener("hidden.bs.offcanvas", function() { toggle.style.display = ""; });
 
   form.addEventListener("submit", async function(e) {
     e.preventDefault();
@@ -80,24 +85,58 @@ document.addEventListener("DOMContentLoaded", function() {
     const div = document.createElement("div");
     div.className = "mb-3";
 
-    let html = '<div class="bg-light border rounded p-2" style="max-width:90%">';
-    html += '<div class="mb-2"><strong>SQL:</strong></div>';
-    html += '<pre class="bg-dark text-light p-2 rounded small" style="white-space:pre-wrap;word-break:break-all;">' +
-            escapeHtml(data.sql) + '</pre>';
+    let html = '<div style="max-width:90%">';
 
-    if (data.rows.length === 0) {
-      html += '<p class="text-muted mb-0">No results found.</p>';
-    } else {
-      html += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.8rem;">';
-      html += '<thead><tr>';
-      data.columns.forEach(function(col) { html += '<th>' + escapeHtml(col) + '</th>'; });
-      html += '</tr></thead><tbody>';
-      data.rows.forEach(function(row) {
-        html += '<tr>';
-        row.forEach(function(val) { html += '<td>' + escapeHtml(String(val ?? "")) + '</td>'; });
-        html += '</tr>';
+    // 1. Tool calls
+    if (data.tool_calls && data.tool_calls.length > 0) {
+      html += '<div class="bg-light border rounded p-2 mb-2">';
+      html += '<div class="text-muted small mb-1"><strong>&#9881; Tool calls</strong></div>';
+      data.tool_calls.forEach(function(tc, i) {
+        const argsStr = Object.keys(tc.args).length > 0 ? '(' + escapeHtml(JSON.stringify(tc.args)) + ')' : '()';
+        html += '<div class="ps-2 mb-1 text-nowrap overflow-hidden" style="text-overflow:ellipsis;">';
+        html += '<span class="text-muted small">' + (i + 1) + '.</span> ';
+        html += '<code class="small"><span style="color:#0d6efd;">' + escapeHtml(tc.name) + '</span><span style="color:#6c757d;">' + argsStr + '</span></code></div>';
       });
-      html += '</tbody></table></div>';
+      html += '</div>';
+    }
+
+    // 2 & 3. SQL executed + Results (for each query)
+    if (data.queries && data.queries.length > 0) {
+      data.queries.forEach(function(q, i) {
+        var label = data.queries.length > 1 ? ' (' + (i + 1) + '/' + data.queries.length + ')' : '';
+
+        html += '<div class="mb-2">';
+        html += '<div class="text-muted small mb-1"><strong>&#9654; SQL executed' + label + '</strong></div>';
+        html += '<pre class="bg-dark text-light p-2 rounded small mb-0" style="white-space:pre-wrap;word-break:break-all;">' +
+                escapeHtml(q.sql) + '</pre>';
+        html += '</div>';
+
+        if (q.rows && q.rows.length > 0) {
+          html += '<div class="mb-2">';
+          html += '<div class="text-muted small mb-1"><strong>&#128202; Results' + label + '</strong> (' + q.rows.length + ' row' + (q.rows.length > 1 ? 's' : '') + ')</div>';
+          html += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.8rem;">';
+          html += '<thead class="table-light"><tr>';
+          q.columns.forEach(function(col) { html += '<th>' + escapeHtml(col) + '</th>'; });
+          html += '</tr></thead><tbody>';
+          q.rows.forEach(function(row) {
+            html += '<tr>';
+            row.forEach(function(val) { html += '<td>' + escapeHtml(String(val ?? "")) + '</td>'; });
+            html += '</tr>';
+          });
+          html += '</tbody></table></div>';
+          html += '</div>';
+        } else {
+          html += '<div class="text-muted small mb-2">No results.</div>';
+        }
+      });
+    }
+
+    // 4. Answer
+    if (data.answer) {
+      html += '<div class="bg-white border rounded p-2">';
+      html += '<div class="text-muted small mb-1"><strong>&#128172; Answer</strong></div>';
+      html += '<div>' + renderMarkdown(data.answer) + '</div>';
+      html += '</div>';
     }
 
     html += '</div>';
@@ -110,6 +149,12 @@ document.addEventListener("DOMContentLoaded", function() {
     const d = document.createElement("div");
     d.textContent = str;
     return d.innerHTML;
+  }
+
+  function renderMarkdown(str) {
+    return escapeHtml(str)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
   }
 });
 </script>

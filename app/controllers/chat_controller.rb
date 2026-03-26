@@ -6,14 +6,13 @@ class ChatController < ApplicationController
     return render json: { error: "Question is required" }, status: :unprocessable_entity if question.empty?
 
     agent = SqlAgent.new
-    sql = agent.generate_sql(question)
-    result = ActiveRecord::Base.connection.exec_query(sql)
+    result = agent.call(question)
 
     render json: {
       question: question,
-      sql: sql,
-      columns: result.columns,
-      rows: result.rows
+      answer: result[:answer],
+      queries: result[:queries],
+      tool_calls: result[:tool_calls]
     }
   rescue => e
     render json: { question: question, error: e.message }, status: :unprocessable_entity
